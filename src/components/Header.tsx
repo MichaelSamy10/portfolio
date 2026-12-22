@@ -1,56 +1,43 @@
-import { hero, nav, site } from "@/content/portfolio";
-import { HeroDrawing } from "./HeroDrawing";
-import { Button, Container, DownloadIcon, autoGrid } from "./ui";
+import { hero, site } from "@/content/portfolio";
+import { HeroBackground } from "./HeroBackground";
+import { Button, Container, DownloadIcon } from "./ui";
 
 export function Header() {
+  // pt-[84px] leaves room for the fixed Navbar (44px links + 2 × 20px).
   return (
-    <header className="bg-mist">
-      <Container
-        as="nav"
-        aria-label="Main"
-        className="flex flex-wrap items-center gap-x-8 gap-y-1 py-5 text-[18px] font-semibold"
-      >
-        {nav.map((link) => (
-          <a
-            key={link.href}
-            href={link.href}
-            className="inline-flex min-h-11 items-center text-ink no-underline"
-          >
-            {link.label}
-          </a>
-        ))}
-      </Container>
+    <header
+      id="home"
+      className="relative isolate overflow-hidden bg-ink pt-[84px] text-white"
+    >
+      <HeroBackground />
 
-      <Container
-        className={`${autoGrid} items-center gap-x-16 gap-y-12 pt-[clamp(24px,4vw,56px)] pb-[clamp(48px,7vw,104px)]`}
-      >
+      <Container className="pt-[clamp(48px,7vw,104px)] pb-[clamp(64px,9vw,136px)]">
         <div className="flex flex-col items-start gap-6">
-          <h1 className="m-0 text-[clamp(64px,9.4vw,136px)] leading-[0.9] font-extrabold tracking-[-0.045em]">
+          <h1 className="m-0 text-[clamp(64px,9.4vw,136px)] leading-[0.9] font-extrabold tracking-normal min-[1049px]:whitespace-nowrap">
             {site.name}
           </h1>
           <p className="m-0 text-[clamp(28px,3vw,42px)] leading-[1.15] font-semibold tracking-[-0.015em]">
             {site.role}
           </p>
-          <p className="m-0 max-w-[460px] text-[20px] leading-[1.5]">
-            {hero.intro}
+          <p className="m-0 max-w-[760px] text-[20px] leading-[1.5]">
+            {hero.summary}
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
-            <Button href={hero.primaryButton.href} variant="solid">
+            <Button href={hero.primaryButton.href} variant="solid-light">
               {hero.primaryButton.label}
             </Button>
             <Button
               href={hero.cvButton.href}
-              variant="outline"
+              variant="outline-light"
               icon={<DownloadIcon />}
             >
               {hero.cvButton.label}
             </Button>
-            <Button href={hero.linkedinButton.href} variant="outline">
+            <Button href={hero.linkedinButton.href} variant="outline-light">
               {hero.linkedinButton.label}
             </Button>
           </div>
         </div>
-        <HeroDrawing />
       </Container>
     </header>
   );

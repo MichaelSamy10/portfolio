@@ -37,17 +37,29 @@ export const site = {
 };
 
 export const nav: Link[] = [
+  { label: "Home", href: "#home" },
   { label: "Projects", href: "#projects" },
   { label: "About", href: "#about" },
-  { label: "CV", href: "#cv" },
   { label: "Contact", href: "#contact" },
 ];
 
 export const hero = {
-  intro: "I build websites and web apps with Next.js and Tailwind CSS.",
+  /** Short summary under your title. */
+  summary:
+    "Software engineer with 2+ years of experience building responsive, multilingual websites with Next.js, React, and Sitecore CMS. Skilled in turning Figma designs into production-ready interfaces using TypeScript, JavaScript, and Sass, and in integrating CMS content and APIs.",
+  /**
+   * Background photo behind the top of the page. To change it, put a file in
+   * the public/ folder and set src to its path. The current one is a free
+   * Unsplash photo (Unsplash license, no credit needed):
+   * https://images.unsplash.com/photo-1517694712202-14dd9538aa97
+   */
+  photo: {
+    src: "/hero-software.jpg",
+  },
   primaryButton: { label: "See my projects", href: "#projects" },
-  cvButton: { label: "Download CV", href: "#cv" },
-  linkedinButton: { label: "LinkedIn", href: "#contact" },
+  /** Put your CV PDF in the public/ folder and set href to it, e.g. "/cv.pdf". */
+  cvButton: { label: "Download CV", href: "#" },
+  linkedinButton: { label: "LinkedIn", href: "https://linkedin.com/in/michael-samy-28a4651bb" },
 };
 
 export const projectsSection = {
@@ -125,7 +137,7 @@ export const projects: Project[] = [
 
 export const about = {
   heading: "About me",
-  text: "[Two or three sentences about you: where you work, what you like building, and what you want to do next]",
+  text: "For the past two years, I have been working as a software engineer at OneBank, building websites with Next.js, Tailwind CSS and Sitecore CMS.",
   skillsHeading: "What I work with",
   skills: [
     { label: "Next.js", highlight: true },
@@ -139,17 +151,14 @@ export const about = {
   ] as Skill[],
 };
 
-export const cv = {
-  heading: "My CV",
-  text: "Experience, education and skills on one PDF, ready to save or print.",
-  downloadButton: { label: "Download CV", href: "#cv" },
-  openButton: { label: "Open in browser", href: "#cv" },
-};
-
 export const contact = {
   heading: "Find me here",
   links: [
-    { label: "LinkedIn", value: "[Your LinkedIn link]", href: "#contact" },
+    {
+      label: "LinkedIn",
+      value: "linkedin.com/in/michael-samy-28a4651bb",
+      href: "https://linkedin.com/in/michael-samy-28a4651bb",
+    },
     { label: "GitHub", value: "[Your GitHub link]", href: "#contact" },
     { label: "Email", value: "[Your email]", href: "#contact" },
   ],

@@ -1,5 +1,5 @@
 import { contact } from "@/content/portfolio";
-import { Container, SectionHeading, autoGrid } from "./ui";
+import { Container, SectionHeading, autoGrid, externalLinkProps } from "./ui";
 
 export function Contact() {
   return (
@@ -13,6 +13,7 @@ export function Contact() {
             <li key={link.label} className="border-t-2 border-ink">
               <a
                 href={link.href}
+                {...externalLinkProps(link.href)}
                 className="box-border flex min-h-[84px] flex-wrap items-center justify-between gap-x-6 gap-y-1 py-3 text-ink no-underline"
               >
                 <span className="text-[clamp(28px,3vw,40px)] leading-[1.2] font-bold">

@@ -14,6 +14,13 @@ export function Container({
   );
 }
 
+/** Links to other websites open in a new tab. */
+export function externalLinkProps(href: string) {
+  return /^https?:\/\//.test(href)
+    ? { target: "_blank", rel: "noopener noreferrer" }
+    : {};
+}
+
 /** Two columns side by side once each can be 440px wide; stacked below that. */
 export const autoGrid =
   "grid grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))]";
@@ -49,6 +56,7 @@ export function Button({
   return (
     <a
       href={href}
+      {...externalLinkProps(href)}
       className={`box-border inline-flex min-h-[52px] items-center gap-2.5 rounded-xl px-6 text-[18px] font-semibold no-underline ${buttonVariants[variant]}`}
     >
       {icon}
