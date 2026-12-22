@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-bricolage), "Segoe UI", sans-serif;
+
+  --color-ink: #17305c; /* navy: text, dark fills */
+  --color-muted: #445372; /* secondary text */
+  --color-mist: #eaf2fd; /* palest blue: header and About backgrounds */
+  --color-cloud: #d5e5fa;
+  --color-haze: #b4d2f8;
+  --color-sky: #7db0f2;
+  --color-azure: #3f7fdb; /* focus ring */
+}
+
+@layer base {
+  /* The design uses the browser's normal line height wherever it sets none. */
+  html {
+    line-height: normal;
+  }
+
+  a {
+    color: var(--color-ink);
+    text-underline-offset: 4px;
+  }
+
+  a:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  a:focus-visible {
+    outline: 3px solid var(--color-azure);
+    outline-offset: 3px;
+  }
+}

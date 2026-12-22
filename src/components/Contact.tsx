@@ -1,0 +1,31 @@
+import { contact } from "@/content/portfolio";
+import { Container, SectionHeading, autoGrid } from "./ui";
+
+export function Contact() {
+  return (
+    <section id="contact" className="bg-white">
+      <Container
+        className={`${autoGrid} gap-x-16 gap-y-10 py-[clamp(64px,8vw,112px)]`}
+      >
+        <SectionHeading>{contact.heading}</SectionHeading>
+        <ul className="m-0 list-none border-b-2 border-ink p-0">
+          {contact.links.map((link) => (
+            <li key={link.label} className="border-t-2 border-ink">
+              <a
+                href={link.href}
+                className="box-border flex min-h-[84px] flex-wrap items-center justify-between gap-x-6 gap-y-1 py-3 text-ink no-underline"
+              >
+                <span className="text-[clamp(28px,3vw,40px)] leading-[1.2] font-bold">
+                  {link.label}
+                </span>
+                <span className="text-[18px] underline underline-offset-4">
+                  {link.value}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
+  );
+}
