@@ -45,11 +45,14 @@ const buttonVariants: Record<ButtonVariant, string> = {
 export function Button({
   href,
   variant,
+  download,
   icon,
   children,
 }: {
   href: string;
   variant: ButtonVariant;
+  /** File name to save as; makes the link download instead of open. */
+  download?: string;
   icon?: ReactNode;
   children: ReactNode;
 }) {
@@ -57,6 +60,7 @@ export function Button({
     <a
       href={href}
       {...externalLinkProps(href)}
+      download={download}
       className={`box-border inline-flex min-h-[52px] items-center gap-2.5 rounded-xl px-6 text-[18px] font-semibold no-underline ${buttonVariants[variant]}`}
     >
       {icon}

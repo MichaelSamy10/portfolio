@@ -57,9 +57,16 @@ export const hero = {
     src: "/hero-software.jpg",
   },
   primaryButton: { label: "See my projects", href: "#projects" },
-  /** Put your CV PDF in the public/ folder and set href to it, e.g. "/cv.pdf". */
-  cvButton: { label: "Download CV", href: "#" },
-  linkedinButton: { label: "LinkedIn", href: "https://linkedin.com/in/michael-samy-28a4651bb" },
+  /** The CV file is public/Michael_Samy_CV.pdf; replace that file to update it. */
+  cvButton: {
+    label: "Download CV",
+    href: "/Michael_Samy_CV.pdf",
+    download: "Michael_Samy_CV.pdf",
+  },
+  linkedinButton: {
+    label: "LinkedIn",
+    href: "https://linkedin.com/in/michael-samy-28a4651bb",
+  },
 };
 
 export const projectsSection = {
@@ -156,10 +163,18 @@ export const contact = {
   links: [
     {
       label: "LinkedIn",
-      value: "linkedin.com/in/michael-samy-28a4651bb",
+      value: "Michael Samy",
       href: "https://linkedin.com/in/michael-samy-28a4651bb",
     },
-    { label: "GitHub", value: "[Your GitHub link]", href: "#contact" },
-    { label: "Email", value: "[Your email]", href: "#contact" },
+    {
+      label: "GitHub",
+      value: "MichaelSamy10",
+      href: "https://github.com/MichaelSamy10?tab=repositories",
+    },
+    {
+      label: "Email",
+      value: "michaelsamy196@gmail.com",
+      href: "mailto:michaelsamy196@gmail.com",
+    },
   ],
 };

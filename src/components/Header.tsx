@@ -28,6 +28,7 @@ export function Header() {
             </Button>
             <Button
               href={hero.cvButton.href}
+              download={hero.cvButton.download}
               variant="outline-light"
               icon={<DownloadIcon />}
             >
