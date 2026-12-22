@@ -6,6 +6,7 @@ export type Link = {
   href: string;
 };
 
+/** Placeholder drawings, shown on a card until it has a screenshot. */
 export type ProjectDrawing =
   | "shop"
   | "dashboard"
@@ -17,11 +18,21 @@ export type ProjectDrawing =
 export type Project = {
   title: string;
   description: string;
-  tools: string;
-  /** Which placeholder drawing to show, and its text for screen readers. */
-  drawing: ProjectDrawing;
-  drawingLabel: string;
-  links: Link[];
+  /** Each tool is shown as its own tag. */
+  tools: string[];
+  /**
+   * Screenshot of the project. Put the file in public/projects/ and set src
+   * to its path, e.g. "/projects/moly-by-tina.png". Best at 16:10 (e.g.
+   * 1600 × 1000). alt describes the screenshot for screen readers.
+   */
+  image: { src: string; alt: string };
+  /** Drawing shown while image.src is empty. */
+  placeholder: ProjectDrawing;
+  /**
+   * Address of the live website, e.g. "https://moly-app.vercel.app/". Clicking
+   * the project image opens it. Leave it empty ("") for no link.
+   */
+  liveSite: string;
 };
 
 export type Skill = {
@@ -75,70 +86,71 @@ export const projectsSection = {
 
 export const projects: Project[] = [
   {
-    title: "[Project 1]",
-    description: "[What it does and who it is for, in one line]",
-    tools: "[Tools you used]",
-    drawing: "shop",
-    drawingLabel: "Placeholder drawing of an online shop",
-    links: [
-      { label: "Live site", href: "#projects" },
-      { label: "Code", href: "#projects" },
-    ],
+    title: "Moly by Tina app",
+    description:
+      "A product catalog website where customers can browse products and view the details of each one.",
+    tools: ["Next.js", "Typescript", "Tailwind CSS", "Pages CMS"],
+    image: {
+      src: "",
+      alt: "Screenshot of the Moly by Tina app website",
+    },
+    placeholder: "shop",
+    liveSite: "https://moly-app.vercel.app/",
   },
   {
     title: "[Project 2]",
     description: "[What it does and who it is for, in one line]",
-    tools: "[Tools you used]",
-    drawing: "dashboard",
-    drawingLabel: "Placeholder drawing of a dashboard",
-    links: [
-      { label: "Live site", href: "#projects" },
-      { label: "Code", href: "#projects" },
-    ],
+    tools: ["[Tool]", "[Tool]", "[Tool]"],
+    image: {
+      src: "",
+      alt: "[What the screenshot shows]",
+    },
+    placeholder: "dashboard",
+    liveSite: "",
   },
   {
     title: "[Project 3]",
     description: "[What it does and who it is for, in one line]",
-    tools: "[Tools you used]",
-    drawing: "phone-app",
-    drawingLabel: "Placeholder drawing of a phone app",
-    links: [
-      { label: "Live site", href: "#projects" },
-      { label: "Code", href: "#projects" },
-    ],
+    tools: ["[Tool]", "[Tool]", "[Tool]"],
+    image: {
+      src: "",
+      alt: "[What the screenshot shows]",
+    },
+    placeholder: "phone-app",
+    liveSite: "",
   },
   {
     title: "[Project 4]",
     description: "[What it does and who it is for, in one line]",
-    tools: "[Tools you used]",
-    drawing: "chat",
-    drawingLabel: "Placeholder drawing of a chat",
-    links: [
-      { label: "Live site", href: "#projects" },
-      { label: "Code", href: "#projects" },
-    ],
+    tools: ["[Tool]", "[Tool]", "[Tool]"],
+    image: {
+      src: "",
+      alt: "[What the screenshot shows]",
+    },
+    placeholder: "chat",
+    liveSite: "",
   },
   {
     title: "[Project 5]",
     description: "[What it does and who it is for, in one line]",
-    tools: "[Tools you used]",
-    drawing: "map",
-    drawingLabel: "Placeholder drawing of a map",
-    links: [
-      { label: "Live site", href: "#projects" },
-      { label: "Code", href: "#projects" },
-    ],
+    tools: ["[Tool]", "[Tool]", "[Tool]"],
+    image: {
+      src: "",
+      alt: "[What the screenshot shows]",
+    },
+    placeholder: "map",
+    liveSite: "",
   },
   {
     title: "[Project 6]",
     description: "[What it does and who it is for, in one line]",
-    tools: "[Tools you used]",
-    drawing: "form",
-    drawingLabel: "Placeholder drawing of a form",
-    links: [
-      { label: "Live site", href: "#projects" },
-      { label: "Code", href: "#projects" },
-    ],
+    tools: ["[Tool]", "[Tool]", "[Tool]"],
+    image: {
+      src: "",
+      alt: "[What the screenshot shows]",
+    },
+    placeholder: "form",
+    liveSite: "",
   },
 ];
 

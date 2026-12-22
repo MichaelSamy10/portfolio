@@ -1,5 +1,5 @@
 import { projects, projectsSection, type Project } from "@/content/portfolio";
-import { ProjectDrawing } from "./ProjectDrawing";
+import { ProjectImage } from "./ProjectImage";
 import { Container, SectionHeading, autoGrid } from "./ui";
 
 export function Projects() {
@@ -24,7 +24,7 @@ export function Projects() {
 function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="flex flex-col gap-5">
-      <ProjectDrawing name={project.drawing} label={project.drawingLabel} />
+      <ProjectImage project={project} />
       <div className="flex flex-col gap-2">
         <h3 className="m-0 text-[28px] leading-[1.2] font-bold">
           {project.title}
@@ -32,20 +32,19 @@ function ProjectCard({ project }: { project: Project }) {
         <p className="m-0 text-[18px] leading-[1.55] text-muted">
           {project.description}
         </p>
-        <p className="m-0 text-[16px] leading-[1.5] text-muted">
-          {project.tools}
-        </p>
-        <div className="flex flex-wrap gap-x-6">
-          {project.links.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="inline-flex min-h-11 items-center text-[18px] font-semibold underline"
+        <ul
+          aria-label="Tools used"
+          className="m-0 flex list-none flex-wrap gap-2 p-0 pt-2"
+        >
+          {project.tools.map((tool, i) => (
+            <li
+              key={i}
+              className="rounded-lg border border-cloud bg-mist px-3 py-1.5 text-[15px] leading-none font-semibold text-ink"
             >
-              {link.label}
-            </a>
+              {tool}
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </article>
   );

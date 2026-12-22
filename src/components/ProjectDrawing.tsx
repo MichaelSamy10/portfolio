@@ -1,8 +1,12 @@
 import type { ReactNode } from "react";
 import type { ProjectDrawing as DrawingName } from "@/content/portfolio";
 
-const drawings: Record<DrawingName, { background: string; shapes: ReactNode }> = {
+const drawings: Record<
+  DrawingName,
+  { label: string; background: string; shapes: ReactNode }
+> = {
   shop: {
+    label: "Placeholder drawing of an online shop",
     background: "bg-mist",
     shapes: (
       <>
@@ -25,6 +29,7 @@ const drawings: Record<DrawingName, { background: string; shapes: ReactNode }> =
     ),
   },
   dashboard: {
+    label: "Placeholder drawing of a dashboard",
     background: "bg-haze",
     shapes: (
       <>
@@ -46,6 +51,7 @@ const drawings: Record<DrawingName, { background: string; shapes: ReactNode }> =
     ),
   },
   "phone-app": {
+    label: "Placeholder drawing of a phone app",
     background: "bg-haze",
     shapes: (
       <>
@@ -67,6 +73,7 @@ const drawings: Record<DrawingName, { background: string; shapes: ReactNode }> =
     ),
   },
   chat: {
+    label: "Placeholder drawing of a chat",
     background: "bg-mist",
     shapes: (
       <>
@@ -82,6 +89,7 @@ const drawings: Record<DrawingName, { background: string; shapes: ReactNode }> =
     ),
   },
   map: {
+    label: "Placeholder drawing of a map",
     background: "bg-mist",
     shapes: (
       <>
@@ -106,6 +114,7 @@ const drawings: Record<DrawingName, { background: string; shapes: ReactNode }> =
     ),
   },
   form: {
+    label: "Placeholder drawing of a form",
     background: "bg-haze",
     shapes: (
       <>
@@ -121,18 +130,13 @@ const drawings: Record<DrawingName, { background: string; shapes: ReactNode }> =
   },
 };
 
-export function ProjectDrawing({
-  name,
-  label,
-}: {
-  name: DrawingName;
-  label: string;
-}) {
+/** Placeholder drawing shown on a project card until it has a screenshot. */
+export function ProjectDrawing({ name }: { name: DrawingName }) {
   const drawing = drawings[name];
   return (
     <svg
       role="img"
-      aria-label={label}
+      aria-label={drawing.label}
       viewBox="0 0 640 400"
       className={`block h-auto w-full rounded-[20px] ${drawing.background}`}
     >
