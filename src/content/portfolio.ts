@@ -89,7 +89,7 @@ export const projects: Project[] = [
     title: "Moly by Tina app",
     description:
       "A product catalog website where customers can browse products and view the details of each one.",
-    tools: ["Next.js", "Typescript", "Tailwind CSS", "Pages CMS"],
+    tools: ["Next.js", "TypeScript", "Tailwind CSS", "Pages CMS"],
     image: {
       src: "",
       alt: "Screenshot of the Moly by Tina app website",
