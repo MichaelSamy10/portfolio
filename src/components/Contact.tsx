@@ -1,5 +1,19 @@
-import { contact } from "@/content/portfolio";
-import { Container, SectionHeading, autoGrid, externalLinkProps } from "./ui";
+import { contact, type ContactIcon } from "@/content/portfolio";
+import {
+  Container,
+  GitHubIcon,
+  LinkedInIcon,
+  MailIcon,
+  SectionHeading,
+  autoGrid,
+  externalLinkProps,
+} from "./ui";
+
+const icons: Record<ContactIcon, typeof LinkedInIcon> = {
+  linkedin: LinkedInIcon,
+  github: GitHubIcon,
+  email: MailIcon,
+};
 
 export function Contact() {
   return (
@@ -9,22 +23,26 @@ export function Contact() {
       >
         <SectionHeading>{contact.heading}</SectionHeading>
         <ul className="m-0 list-none border-b-2 border-ink p-0">
-          {contact.links.map((link) => (
-            <li key={link.label} className="border-t-2 border-ink">
-              <a
-                href={link.href}
-                {...externalLinkProps(link.href)}
-                className="box-border flex min-h-[84px] flex-wrap items-center justify-between gap-x-6 gap-y-1 py-3 text-ink no-underline"
-              >
-                <span className="text-[clamp(28px,3vw,40px)] leading-[1.2] font-bold">
-                  {link.label}
-                </span>
-                <span className="text-[18px] underline underline-offset-4">
-                  {link.value}
-                </span>
-              </a>
-            </li>
-          ))}
+          {contact.links.map((link) => {
+            const Icon = icons[link.icon];
+            return (
+              <li key={link.label} className="border-t-2 border-ink">
+                <a
+                  href={link.href}
+                  {...externalLinkProps(link.href)}
+                  className="box-border flex min-h-[84px] flex-wrap items-center justify-between gap-x-6 gap-y-1 py-3 text-ink no-underline"
+                >
+                  <span className="flex items-center gap-4 text-[clamp(28px,3vw,40px)] leading-[1.2] font-bold">
+                    <Icon size={32} />
+                    {link.label}
+                  </span>
+                  <span className="text-[18px] underline underline-offset-4">
+                    {link.value}
+                  </span>
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </Container>
     </section>

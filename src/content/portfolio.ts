@@ -37,6 +37,14 @@ export type Project = {
   liveSite: string;
 };
 
+/** Icons available for the contact links. */
+export type ContactIcon = "linkedin" | "github" | "email";
+
+export type ContactLink = Link & {
+  value: string;
+  icon: ContactIcon;
+};
+
 export type Skill = {
   label: string;
   /** Highlighted skills get the dark navy pill. */
@@ -167,7 +175,7 @@ export const about = {
     { label: "Material UI" },
     { label: "Git" },
     { label: "Jira" },
-    { label: "Figma design" },
+    { label: "Figma" },
   ] as Skill[],
 };
 
@@ -178,16 +186,19 @@ export const contact = {
       label: "LinkedIn",
       value: "Michael Samy",
       href: "https://linkedin.com/in/michael-samy-28a4651bb",
+      icon: "linkedin",
     },
     {
       label: "GitHub",
       value: "MichaelSamy10",
       href: "https://github.com/MichaelSamy10?tab=repositories",
+      icon: "github",
     },
     {
       label: "Email",
       value: "michaelsamy196@gmail.com",
       href: "mailto:michaelsamy196@gmail.com",
+      icon: "email",
     },
-  ],
+  ] as ContactLink[],
 };
