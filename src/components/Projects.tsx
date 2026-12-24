@@ -21,11 +21,16 @@ export function Projects() {
   );
 }
 
+/**
+ * Cards in a grid row stretch to the same height, and the tools are pushed to
+ * the bottom (mt-auto), so tags line up across a row however long each
+ * description is.
+ */
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="flex flex-col gap-5">
+    <article className="flex h-full flex-col gap-5">
       <ProjectImage project={project} />
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-1 flex-col gap-2">
         <h3 className="m-0 text-[28px] leading-[1.2] font-bold">
           {project.title}
         </h3>
@@ -34,12 +39,12 @@ function ProjectCard({ project }: { project: Project }) {
         </p>
         <ul
           aria-label="Tools used"
-          className="m-0 flex list-none flex-wrap gap-2 p-0 pt-2"
+          className="m-0 mt-auto flex list-none flex-wrap gap-2 p-0 pt-2"
         >
           {project.tools.map((tool, i) => (
             <li
               key={i}
-              className="rounded-lg border border-cloud bg-mist px-3 py-1.5 text-[15px] leading-none font-semibold text-ink"
+              className="rounded-lg border border-cloud bg-mist px-3 py-1.5 text-[15px] leading-none whitespace-nowrap font-semibold text-ink"
             >
               {tool}
             </li>

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { Project } from "@/content/portfolio";
-import { ProjectDrawing } from "./ProjectDrawing";
+import { ProjectDrawing, projectFrame } from "./ProjectDrawing";
 import { externalLinkProps } from "./ui";
 
 /**
@@ -9,7 +9,9 @@ import { externalLinkProps } from "./ui";
  */
 export function ProjectImage({ project }: { project: Project }) {
   const picture = project.image.src ? (
-    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-cloud">
+    <div
+      className={`relative w-full overflow-hidden rounded-[20px] bg-cloud ${projectFrame}`}
+    >
       <Image
         src={project.image.src}
         // Inside the link, the link label describes it; otherwise use alt.
@@ -37,7 +39,16 @@ export function ProjectImage({ project }: { project: Project }) {
         aria-hidden="true"
         className="absolute top-4 right-4 inline-flex size-11 items-center justify-center rounded-full bg-white text-ink shadow-md transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
       >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
           <path d="M7 17L17 7M8 7h9v9" />
         </svg>
       </span>

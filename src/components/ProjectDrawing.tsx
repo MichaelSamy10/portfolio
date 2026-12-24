@@ -130,6 +130,12 @@ const drawings: Record<
   },
 };
 
+/**
+ * Shape of every project image box: 2.1:1, a full-width browser screenshot
+ * (e.g. 1920 × 912). Drawings and screenshots share it so cards line up.
+ */
+export const projectFrame = "aspect-[21/10]";
+
 /** Placeholder drawing shown on a project card until it has a screenshot. */
 export function ProjectDrawing({ name }: { name: DrawingName }) {
   const drawing = drawings[name];
@@ -138,7 +144,7 @@ export function ProjectDrawing({ name }: { name: DrawingName }) {
       role="img"
       aria-label={drawing.label}
       viewBox="0 0 640 400"
-      className={`block h-auto w-full rounded-[20px] ${drawing.background}`}
+      className={`block h-auto w-full rounded-[20px] ${projectFrame} ${drawing.background}`}
     >
       {drawing.shapes}
     </svg>

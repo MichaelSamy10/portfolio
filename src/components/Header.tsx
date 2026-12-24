@@ -1,6 +1,6 @@
 import { hero, site } from "@/content/portfolio";
 import { HeroBackground } from "./HeroBackground";
-import { Button, Container, DownloadIcon } from "./ui";
+import { Button, Container, DownloadIcon, LinkedInIcon } from "./ui";
 
 export function Header() {
   // pt-[84px] leaves room for the fixed Navbar (44px links + 2 × 20px).
@@ -34,7 +34,11 @@ export function Header() {
             >
               {hero.cvButton.label}
             </Button>
-            <Button href={hero.linkedinButton.href} variant="outline-light">
+            <Button
+              href={hero.linkedinButton.href}
+              variant="outline-light"
+              icon={<LinkedInIcon />}
+            >
               {hero.linkedinButton.label}
             </Button>
           </div>

@@ -22,8 +22,10 @@ export type Project = {
   tools: string[];
   /**
    * Screenshot of the project. Put the file in public/projects/ and set src
-   * to its path, e.g. "/projects/moly-by-tina.png". Best at 16:10 (e.g.
-   * 1600 × 1000). alt describes the screenshot for screen readers.
+   * to its path, e.g. "/projects/moly-by-tina.png". Best as a full-width
+   * browser screenshot, about 2.1:1 (e.g. 1920 × 912); other shapes are
+   * trimmed to fit. File names are case-sensitive on the live site.
+   * alt describes the screenshot for screen readers.
    */
   image: { src: string; alt: string };
   /** Drawing shown while image.src is empty. */
@@ -86,71 +88,60 @@ export const projectsSection = {
 
 export const projects: Project[] = [
   {
-    title: "Moly by Tina app",
+    title: "Moly by Tina website",
     description:
       "A product catalog website where customers can browse products and view the details of each one.",
-    tools: ["Next.js", "TypeScript", "Tailwind CSS", "Pages CMS"],
+    tools: ["Next.js", "TypeScript", "Tailwind CSS", "Pages CMS", "zod"],
     image: {
-      src: "",
+      src: "/projects/moly-by-tina.png",
       alt: "Screenshot of the Moly by Tina app website",
     },
     placeholder: "shop",
     liveSite: "https://moly-app.vercel.app/",
   },
   {
-    title: "[Project 2]",
-    description: "[What it does and who it is for, in one line]",
-    tools: ["[Tool]", "[Tool]", "[Tool]"],
+    title: "Exam website",
+    description:
+      "A website that allows users to take exams and view their results, with a login page",
+    tools: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Shadcn UI",
+      "React Query",
+      "Zod",
+      "React Hook Form",
+      "next-intl",
+      "next-auth",
+    ],
     image: {
-      src: "",
-      alt: "[What the screenshot shows]",
+      src: "/projects/exam-app.png",
+      alt: "Screenshot of the Exam app website",
     },
     placeholder: "dashboard",
-    liveSite: "",
+    liveSite: "https://exam-app-nu-six.vercel.app/login",
   },
   {
-    title: "[Project 3]",
-    description: "[What it does and who it is for, in one line]",
-    tools: ["[Tool]", "[Tool]", "[Tool]"],
+    title: "Rose website",
+    description:
+      "An E-commerce website that allows users to browse and purchase products.",
+    tools: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Shadcn UI",
+      "React Query",
+      "Zod",
+      "React Hook Form",
+      "next-intl",
+      "next-auth",
+    ],
     image: {
-      src: "",
-      alt: "[What the screenshot shows]",
+      src: "/projects/rose-app.png",
+      alt: "Screenshot of the Rose app website",
     },
     placeholder: "phone-app",
-    liveSite: "",
-  },
-  {
-    title: "[Project 4]",
-    description: "[What it does and who it is for, in one line]",
-    tools: ["[Tool]", "[Tool]", "[Tool]"],
-    image: {
-      src: "",
-      alt: "[What the screenshot shows]",
-    },
-    placeholder: "chat",
-    liveSite: "",
-  },
-  {
-    title: "[Project 5]",
-    description: "[What it does and who it is for, in one line]",
-    tools: ["[Tool]", "[Tool]", "[Tool]"],
-    image: {
-      src: "",
-      alt: "[What the screenshot shows]",
-    },
-    placeholder: "map",
-    liveSite: "",
-  },
-  {
-    title: "[Project 6]",
-    description: "[What it does and who it is for, in one line]",
-    tools: ["[Tool]", "[Tool]", "[Tool]"],
-    image: {
-      src: "",
-      alt: "[What the screenshot shows]",
-    },
-    placeholder: "form",
-    liveSite: "",
+    liveSite: "https://rose-app-theta.vercel.app/en/login",
   },
 ];
 
@@ -160,13 +151,23 @@ export const about = {
   skillsHeading: "What I work with",
   skills: [
     { label: "Next.js", highlight: true },
+    { label: "React.js", highlight: true },
+    { label: "Node.js" },
+    { label: "HTML" },
+    { label: "CSS" },
+    { label: "JavaScript" },
+    { label: "TypeScript", highlight: true },
+    { label: "Sass" },
+    { label: "Bootstrap" },
     { label: "Tailwind CSS", highlight: true },
-    { label: "[Skill]" },
-    { label: "[Skill]" },
-    { label: "[Skill]" },
-    { label: "[Skill]" },
-    { label: "[Skill]" },
-    { label: "[Skill]" },
+    { label: "Sitecore CMS", highlight: true },
+    { label: "next-intl" },
+    { label: "NextAuth" },
+    { label: "Shadcn UI" },
+    { label: "Material UI" },
+    { label: "Git" },
+    { label: "Jira" },
+    { label: "Figma design" },
   ] as Skill[],
 };
 
