@@ -30,13 +30,13 @@ export function Contact() {
                 <a
                   href={link.href}
                   {...externalLinkProps(link.href)}
-                  className="box-border flex min-h-[84px] flex-wrap items-center justify-between gap-x-6 gap-y-1 py-3 text-ink no-underline"
+                  className="box-border flex min-h-[84px] flex-wrap items-center justify-between gap-x-4 gap-y-1 sm:gap-x-6 py-3 text-ink no-underline"
                 >
-                  <span className="flex items-center gap-4 text-[clamp(28px,3vw,40px)] leading-[1.2] font-bold">
+                  <span className="flex items-center gap-3 sm:gap-4 text-[clamp(28px,3vw,40px)] leading-[1.2] font-bold">
                     <Icon size={32} />
                     {link.label}
                   </span>
-                  <span className="text-[18px] underline underline-offset-4">
+                  <span className="text-[15px] underline underline-offset-4 sm:text-[18px]">
                     {link.value}
                   </span>
                 </a>
