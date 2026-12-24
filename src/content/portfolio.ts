@@ -156,7 +156,7 @@ export const projects: Project[] = [
 export const about = {
   heading: "About me",
   text: "For the past two years, I have been working as a software engineer at OneBank, building websites with Next.js, Tailwind CSS and Sitecore CMS.",
-  skillsHeading: "What I work with",
+  skillsHeading: "Skills",
   skills: [
     { label: "Next.js", highlight: true },
     { label: "React.js", highlight: true },
