@@ -151,6 +151,29 @@ export const projects: Project[] = [
     placeholder: "phone-app",
     liveSite: "https://rose-app-theta.vercel.app/en/login",
   },
+  {
+    title: "Ecommerce website (Daily wear)",
+    description:
+      "An E-commerce website that allows users to browse and purchase products.",
+    tools: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Shadcn UI",
+      "React Query",
+      "Zod",
+      "React Hook Form",
+      "next-intl",
+      "next-auth",
+      "prisma",
+    ],
+    image: {
+      src: "/projects/Daily-wear.png",
+      alt: "Screenshot of the Daily wear website",
+    },
+    placeholder: "phone-app",
+    liveSite: "https://dailywear.vercel.app",
+  },
 ];
 
 export const about = {
